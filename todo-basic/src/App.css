@@ -1,38 +1,192 @@
-.App {
-  text-align: center;
+/* ------------------ RESET ------------------ */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
 }
 
-.App-logo {
-  height: 40vmin;
-  pointer-events: none;
+body {
+  font-family: "Inter", sans-serif;
+  background: #eef1f7;
+  color: #2d2d38;
 }
 
-@media (prefers-reduced-motion: no-preference) {
-  .App-logo {
-    animation: App-logo-spin infinite 20s linear;
-  }
-}
-
-.App-header {
-  background-color: #282c34;
+/* Layout general */
+.app-wrapper {
   min-height: 100vh;
   display: flex;
   flex-direction: column;
-  align-items: center;
+}
+
+/* ------------------ HEADER ------------------ */
+.app-header {
+  background: linear-gradient(135deg, #6a5acd, #836fff);
+  padding: 30px 20px;
+  text-align: center;
+  color: white;
+  box-shadow: 0 3px 15px rgba(42, 33, 90, 0.2);
+}
+
+.app-header h1 {
+  font-size: 30px;
+  font-weight: 700;
+  letter-spacing: 1px;
+}
+
+/* ------------------ NAV ------------------ */
+.app-nav {
+  background: #fafbff;
+  border-bottom: 1px solid #dfe3f0;
+  position: sticky;
+  top: 0;
+  z-index: 10;
+}
+
+.app-nav ul {
+  display: flex;
   justify-content: center;
-  font-size: calc(10px + 2vmin);
+  gap: 20px;
+  padding: 14px;
+  list-style: none;
+}
+
+.app-nav a {
+  text-decoration: none;
+  color: #44475b;
+  padding: 8px 14px;
+  border-radius: 10px;
+  font-weight: 500;
+  transition: background 0.25s ease, transform 0.15s ease;
+}
+
+.app-nav a:hover {
+  background: #e5e7fc;
+  transform: translateY(-2px);
+}
+
+/* ------------------ MAIN ------------------ */
+.app-main {
+  flex: 1;
+  max-width: 900px;
+  margin: 35px auto;
+  padding: 0 22px;
+}
+
+/* ------------------ FOOTER ------------------ */
+.app-footer {
+  text-align: center;
+  padding: 18px;
+  background: #fafbff;
+  border-top: 1px solid #dfe3f0;
+  color: #60627a;
+  font-size: 14px;
+}
+
+/* ------------------ LISTAS & CARDS ------------------ */
+ul {
+  list-style: none;
+  margin-top: 25px;
+}
+
+li {
+  background: white;
+  border: 1px solid #e3e6f2;
+  padding: 16px 20px;
+  border-radius: 14px;
+  margin-bottom: 14px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+
+  box-shadow: 0 4px 10px rgba(56, 43, 116, 0.05);
+  transition: 0.25s ease;
+}
+
+li:hover {
+  box-shadow: 0 6px 16px rgba(56, 43, 116, 0.12);
+  transform: translateY(-2px);
+}
+
+li span {
+  flex: 1;
+  margin-left: 12px;
+  font-size: 17px;
+  color: #33344d;
+}
+
+/* ------------------ FORMULARIOS ------------------ */
+form {
+  background: white;
+  padding: 28px;
+  border-radius: 16px;
+  border: 1px solid #dee3f5;
+  box-shadow: 0 6px 14px rgba(65, 51, 136, 0.06);
+}
+
+label {
+  font-weight: 600;
+  display: block;
+  margin-bottom: 8px;
+  color: #393a54;
+}
+
+input[type="text"] {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ccd2ea;
+  border-radius: 10px;
+  font-size: 16px;
+  background: #f6f8ff;
+  transition: border 0.2s ease, box-shadow 0.2s ease;
+}
+
+input[type="text"]:focus {
+  border-color: #7a6ff0;
+  box-shadow: 0 0 6px rgba(121, 111, 240, 0.35);
+  outline: none;
+}
+
+/* ------------------ BOTONES ------------------ */
+button {
+  padding: 11px 18px;
+  border: none;
+  border-radius: 10px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.2s ease;
+}
+
+button.primary {
+  background: #7a6ff0;
   color: white;
 }
 
-.App-link {
-  color: #61dafb;
+button.primary:hover {
+  background: #6a5ae8;
 }
 
-@keyframes App-logo-spin {
-  from {
-    transform: rotate(0deg);
+button.delete {
+  background: #e95360;
+  color: white;
+}
+
+button.delete:hover {
+  background: #d44653;
+}
+
+/* ------------------ RESPONSIVE ------------------ */
+@media (max-width: 700px) {
+  .app-nav ul {
+    flex-direction: column;
+    gap: 10px;
   }
-  to {
-    transform: rotate(360deg);
+
+  li {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+
+  li span {
+    margin: 12px 0 0 0;
   }
 }
